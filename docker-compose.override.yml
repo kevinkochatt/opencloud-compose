@@ -19,6 +19,9 @@ services:
         target: /var/lib/opencloud
         bind:
           create_host_path: false
+      - type: bind
+        source: ${OC_CONFIG_DIR}/apps
+        target: /var/lib/opencloud/web/assets/apps
     # refuse to start unless the real SSD is mounted (marker file lives on the SSD)
     command:
       - -c
